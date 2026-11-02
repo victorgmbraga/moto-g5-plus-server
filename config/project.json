@@ -1,0 +1,43 @@
+{
+  "release": "v26.06",
+  "device": "qcom-msm8953",
+  "hardware": "motorola,potter",
+  "sku": "XT1683",
+  "arch": "aarch64",
+  "ui": "none",
+  "service_manager": "openrc",
+  "hostname": "moto-g5-server",
+  "user": "victor",
+  "timezone": "America/Sao_Paulo",
+  "extra_space_mb": 384,
+  "packages": [
+    "postmarketos-base-openrc",
+    "openssh-server-pam",
+    "openssh-server-common-openrc",
+    "networkmanager",
+    "networkmanager-cli",
+    "networkmanager-wifi",
+    "networkmanager-openrc",
+    "wpa_supplicant",
+    "dbus",
+    "dbus-openrc",
+    "chrony",
+    "chrony-openrc",
+    "tzdata",
+    "htop",
+    "nano",
+    "curl",
+    "tmux",
+    "sudo",
+    "postmarketos-base-sudo"
+  ],
+  "required_services": [
+    "dbus",
+    "networkmanager",
+    "sshd",
+    "chronyd",
+    "syslog",
+    "moto-headless"
+  ],
+  "lk2nd_sha256": "79dfe0e49238612bd27cde0d0f2b88c7b65d8917b1673df7529d494e93eeeb3c"
+}

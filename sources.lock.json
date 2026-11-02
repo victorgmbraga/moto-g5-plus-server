@@ -1,0 +1,8 @@
+{
+  "pmbootstrap_tag": "3.12.1",
+  "pmbootstrap_tag_object_sha": "0ad3fa31e022f8633cc34ac72bdf09657245b55a",
+  "channel": "v26.06",
+  "pmbootstrap_commit": "7d23010a125ca7386fec4e390d14128b6c24d266",
+  "pmaports_commit": "2a8621d64d91647f7362eac59e7cdc091ff2bba8",
+  "channels_commit": "e8461d5c5fd0fe4e542ab7c0411f5d21d2ec7c78"
+}

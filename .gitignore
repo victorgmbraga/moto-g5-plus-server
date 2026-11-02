@@ -1,0 +1,11 @@
+/.private/
+/work/
+/sources/
+/build/
+/artifacts/
+/evidence/
+__pycache__/
+*.pyc
+*.img
+*.pub
+*.key

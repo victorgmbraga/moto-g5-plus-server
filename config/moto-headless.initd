@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+description="Blank the display for headless operation; preserve SoC power/thermal drivers"
+depend() {
+    after bootmisc
+}
+start() {
+    ebegin "Blanking display backlights"
+    for control in /sys/class/backlight/*/brightness; do
+        [ -w "$control" ] && printf '0\n' > "$control"
+    done
+    eend 0
+}
