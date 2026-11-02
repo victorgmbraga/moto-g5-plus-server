@@ -6,6 +6,11 @@ import re
 import subprocess
 from common import BASE, BUILD, SOURCES, CONFIG, preflight, pmb, run, write_json
 
+def channel_matches(status, release):
+    # pmbootstrap pode prefixar cada linha com [HH:MM:SS].
+    pattern = r'^\s*(?:\[[^\]\n]+\]\s*)?Channel\s*:\s*' + re.escape(release) + r'(?=\s|$)'
+    return re.search(pattern, status, re.IGNORECASE | re.MULTILINE) is not None
+
 def main():
     os.umask(0o077)
     report = preflight()
@@ -55,6 +60,10 @@ def main():
     for key,value in [('device',CONFIG['device']),('ui','none'),('service_manager','openrc'),
                       ('user','victor'),('hostname','moto-g5-server'),('timezone','America/Sao_Paulo')]:
         pmb('config',key,value)
+    status = pmb('status',capture_output=True,text=True).stdout
+    (BUILD/'pmbootstrap-status.txt').write_text(status)
+    if not channel_matches(status,CONFIG['release']):
+        raise RuntimeError('Canal pmbootstrap nao confirmado como '+CONFIG['release']+'; revise build/pmbootstrap-status.txt.')
     pmb('--version')
     print('Ferramentas e fontes prontas. O lock registra os commits efetivamente obtidos.')
 

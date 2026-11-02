@@ -44,7 +44,9 @@ def main():
            '```json',json.dumps(build['source_lock'],indent=2),'```','', '## Artefatos SHA-256','','```',hashes.strip(),'```','',
            '## Pacotes efetivamente instalados','','| Pacote | Versao | Arquitetura |','|---|---|---|']
     lines += ['| '+x['P']+' | '+x.get('V','?')+' | '+x.get('A','?')+' |' for x in sorted(validation['packages'],key=lambda x:x['P'])]
-    (BASE/'BUILD-MANIFEST.md').write_text('\n'.join(lines)+'\n')
+    (out/'BUILD-MANIFEST.md').write_text('\n'.join(lines)+'\n')
+    for name in ['INSTALL.md','RECOVERY.md']:
+        shutil.copyfile(BASE/'docs'/name,out/name)
     (out/'README-NOT-READY.md').unlink(missing_ok=True)
     print('Artefatos exportados em',out,'(privados; nenhum procedimento de instalacao executado).')
 

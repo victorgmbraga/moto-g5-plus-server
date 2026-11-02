@@ -13,6 +13,22 @@ def help_check(action, flags):
     for flag in flags:
         if flag not in result.stdout: raise RuntimeError('Opcao nao confirmada nesta versao: '+flag)
 
+def stage_overlay(authorized_keys):
+    overlay=PRIVATE/'root-overlay'
+    overlay.mkdir(parents=True,exist_ok=True)
+    (overlay/'.headless-image-build').write_text('Build-only regular-file image\n')
+    files=[(overlay/'.headless-image-build',Path('.headless-image-build'),0o600)]
+    def put(src,destination,mode=0o644):
+        target=overlay/destination;target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(src,target);target.chmod(mode)
+        files.append((target,Path(destination),mode))
+    put(authorized_keys,'home/victor/.ssh/authorized_keys',0o600)
+    put(BASE/'config/00-moto-headless.conf','etc/ssh/sshd_config.d/00-moto-headless.conf')
+    put(BASE/'config/10-headless-network.conf','etc/NetworkManager/conf.d/10-headless-network.conf')
+    put(BASE/'config/moto-headless.initd','etc/init.d/moto-headless',0o755)
+    put(BASE/'scripts/configure-rootfs.sh','tmp/configure-headless.sh',0o700)
+    return files
+
 def main():
     os.umask(0o077); BUILD.mkdir(exist_ok=True)
     preflight()
@@ -21,23 +37,23 @@ def main():
     for name in ['pmbootstrap','pmaports']:
         commit=subprocess.check_output(['git','-C',str(SOURCES/name),'rev-parse','HEAD'],text=True).strip()
         if commit != lock[name+'_commit']: raise RuntimeError('Revisao nao fixada: '+name)
-    key = PRIVATE/'authorized_keys'
-    if not key.is_file():
+    authorized_keys = PRIVATE/'authorized_keys'
+    if not authorized_keys.is_file():
         raise RuntimeError('Coloque apenas sua chave publica em .private/authorized_keys.')
-    lines = [line for line in key.read_text().splitlines() if line.strip()]
+    lines = [line for line in authorized_keys.read_text().splitlines() if line.strip()]
     accepted = ('ssh-ed25519', 'ssh-rsa', 'ecdsa-sha2-', 'sk-ssh-ed25519@', 'sk-ecdsa-sha2-')
     if len(lines) != 1 or len(lines[0].split()) < 2 or not lines[0].split()[0].startswith(accepted):
         raise RuntimeError('Forneca exatamente uma chave publica OpenSSH, sem chave privada.')
-    fingerprint=run(['ssh-keygen','-lf',key,'-E','sha256'],capture_output=True,text=True).stdout.strip()
+    fingerprint=run(['ssh-keygen','-lf',authorized_keys,'-E','sha256'],capture_output=True,text=True).stdout.strip()
     print('Chave publica usada:',fingerprint)
     help_check('install',['--no-recommends','--no-sparse','--filesystem','--add','--no-split'])
     help_check('export',['--no-install'])
-    for key,expected in [('device',CONFIG['device']),('ui','none'),('service_manager','openrc'),
+    for config_key,expected in [('device',CONFIG['device']),('ui','none'),('service_manager','openrc'),
                          ('user','victor'),('hostname','moto-g5-server'),('timezone','America/Sao_Paulo')]:
         # Use the real config writer, then verify the resulting config through the CLI.
-        pmb('config',key,expected)
-        value=pmb('config',key,capture_output=True,text=True).stdout.strip()
-        if expected not in value: raise RuntimeError('Configuracao nao confirmada: '+key)
+        pmb('config',config_key,expected)
+        value=pmb('config',config_key,capture_output=True,text=True).stdout.strip()
+        if expected not in value: raise RuntimeError('Configuracao nao confirmada: '+config_key)
     info=pmb('deviceinfo_parse',CONFIG['device'],capture_output=True,text=True).stdout
     (BUILD/'deviceinfo.txt').write_text(info)
     recipes=pmb('apkbuild_parse','device-qcom-msm8953','postmarketos-base','postmarketos-base-openrc',capture_output=True,text=True).stdout
@@ -57,19 +73,7 @@ def main():
     if image.exists(): raise RuntimeError('Imagem ja existe em build/: remova ou renomeie a copia antes de reconstruir.')
     run(['cp','--sparse=always','--reflink=auto',source,image])
     image.chmod(0o600)
-    overlay=PRIVATE/'root-overlay'
-    overlay.mkdir(parents=True,exist_ok=True)
-    (overlay/'.headless-image-build').write_text('Build-only regular-file image\n')
-    files=[(overlay/'.headless-image-build',Path('.headless-image-build'),0o600)]
-    def put(src,destination,mode=0o644):
-        target=overlay/destination;target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(src,target);target.chmod(mode)
-        files.append((target,Path(destination),mode))
-    put(key,'home/victor/.ssh/authorized_keys',0o600)
-    put(BASE/'config/00-moto-headless.conf','etc/ssh/sshd_config.d/00-moto-headless.conf')
-    put(BASE/'config/10-headless-network.conf','etc/NetworkManager/conf.d/10-headless-network.conf')
-    put(BASE/'config/moto-headless.initd','etc/init.d/moto-headless',0o755)
-    put(BASE/'scripts/configure-rootfs.sh','tmp/configure-headless.sh',0o700)
+    files=stage_overlay(authorized_keys)
     with mounted_root(image) as root:
         # Real ARM execution must work through binfmt/QEMU; never label it hardware validation.
         run(['sudo','chroot',root,'/bin/true'])

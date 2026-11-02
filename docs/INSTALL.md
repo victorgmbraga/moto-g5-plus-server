@@ -165,7 +165,7 @@ prefira uma rede WPA2 compatível ou modo de transição que aceite WPA2.
 Em outro terminal do PC, teste o endereço recebido por DHCP:
 
 ```sh
-ssh -o IdentityAgent="$HOME/.1password/agent.sock" victor@IP_DO_WIFI
+ssh victor@IP_DO_WIFI
 ```
 
 O hostname é enviado ao DHCP, mas o roteador pode não resolver nomes.
