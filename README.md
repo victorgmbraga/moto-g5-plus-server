@@ -1,4 +1,4 @@
-# postmarketOS headless no Moto G5 Plus
+# moto-g5-plus-nura-headless
 
 Projeto para reproduzir a instalação do postmarketOS em um Moto G5 Plus XT1683 (`potter_nt`) como servidor SSH. Documenta o caso real e recupera os scripts da construção original, adaptados para `sudo` e primeiro acesso por USB. Não contém nem publica imagens, backups, senhas, chaves privadas ou configurações de Wi-Fi.
 
@@ -13,7 +13,7 @@ No computador original a imagem e o loader estão em `~/moto-g5-headless/`, fora
 ```sh
 ./scripts/verificar-preservada.sh
 cd ~/moto-g5-headless
-# Leia antes de agir: ../moto-g5-postmarketos-reproducivel/docs/INSTALL.md
+# Leia antes de agir: ../moto-g5-plus-nura-headless/docs/INSTALL.md
 ```
 
 Essa imagem **é pessoal**: tem o hash da senha administrativa e a chave pública autorizada na época. Não a publique e não a distribua como imagem genérica. O script confere os hashes dos dois artefatos reais; ele não modifica nenhum deles. Se os arquivos não estiverem disponíveis, este repositório sozinho não os recupera.
