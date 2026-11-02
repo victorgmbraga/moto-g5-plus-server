@@ -23,6 +23,7 @@ A saída guarda hash de senha e chave pública, mesmo sem Wi-Fi: mantenha `build
 ## Projeto e validação
 
 - [Histórico, versões, pacotes, serviços e hashes da imagem preservada](docs/BUILD-MANIFEST.md).
+- [Instruções para agentes realizarem construção, instalação e validação](AGENTS.md).
 - [Características, variantes e decisões](docs/HARDWARE.md).
 - [Instalação e primeiro acesso](docs/INSTALL.md); [recuperação Android](docs/RECOVERY.md).
 - `config/`: configuração de SSH, NetworkManager e serviço de tela.
