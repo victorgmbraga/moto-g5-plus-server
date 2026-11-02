@@ -6,23 +6,11 @@ Projeto para reproduzir a instalação do postmarketOS em um Moto G5 Plus XT1683
 
 Gravar o sistema apaga `userdata`; instalar o lk2nd sobrescreve `boot`. Os scripts deste repositório **não executam flash** nem reiniciam o telefone. Leia [instalação](docs/INSTALL.md) e [recuperação](docs/RECOVERY.md) antes de operações físicas.
 
-## Caminho A — reutilizar a imagem preservada
-
-No computador original a imagem e o loader estão em `~/moto-g5-headless/`, fora do Git:
-
-```sh
-./scripts/verificar-preservada.sh
-cd ~/moto-g5-headless
-# Leia antes de agir: ../moto-g5-plus-nura-headless/docs/INSTALL.md
-```
-
-Essa imagem **é pessoal**: tem o hash da senha administrativa e a chave pública autorizada na época. Não a publique e não a distribua como imagem genérica. O script confere os hashes dos dois artefatos reais; ele não modifica nenhum deles. Se os arquivos não estiverem disponíveis, este repositório sozinho não os recupera.
-
-## Caminho B — reconstruir a partir das fontes
+## Reconstrução a partir das fontes
 
 Use Linux com espaço livre (recomenda-se pelo menos 20 GiB), rede para os repositórios oficiais e `sudo` para chroots, loop mounts e emulação ARM. Os scripts de preparação foram escritos para Debian/Ubuntu/Mint; leia-os antes de usar em outra distribuição. O pmbootstrap e o pmaports ficam isolados em `sources/`, o workdir em `work/` e as imagens em `build/`, todos ignorados pelo Git. A instalação de dependências pelo apt, quando necessária, modifica os pacotes do computador.
 
-1. Exporte sua própria **chave pública** para `.private/authorized_keys`. No computador original já há uma cópia local dessa chave pública; para usar outra, substitua-a. Confirme com `ssh-keygen -lf .private/authorized_keys`. Nunca copie uma chave privada para esse arquivo.
+1. Exporte sua própria **chave pública** para `.private/authorized_keys`. Crie o diretório `.private/` com acesso restrito antes de colocar o arquivo. Confirme com `ssh-keygen -lf .private/authorized_keys`. Nunca copie uma chave privada para esse arquivo.
 2. Rode `python3 scripts/prepare-environment.py`. O primeiro `pmbootstrap init` é interativo: canal `v26.06`, fabricante `qcom`, dispositivo `msm8953`, interface `none`, OpenRC, usuário `victor`, hostname `moto-g5-server` e fuso `America/Sao_Paulo`. No momento apropriado o instalador solicitará uma senha administrativa; não a coloque em argumentos ou arquivos do Git.
 3. Rode `python3 scripts/build-image.py`. A saída será `build/moto-g5-server.img`, privada. O script consulta o `--help` da versão selecionada, instala os pacotes, injeta a chave pública e configura serviços na cópia do rootfs. Não configura Wi-Fi.
 4. Rode `python3 scripts/validate-image.py` para inspeção estática, e depois `python3 scripts/validate-image.py --emulated` para executar os testes ARM/sshd/sudo. O segundo requer montagem, sudo e QEMU/binfmt funcionando. A validação só cobre a imagem; boot e rede reais precisam de teste no aparelho.

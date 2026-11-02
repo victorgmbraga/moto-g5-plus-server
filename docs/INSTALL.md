@@ -1,6 +1,6 @@
 # Moto G5 Plus XT1683 — instalação da imagem headless
 
-As imagens ficam fora do Git. A imagem preservada está em `~/moto-g5-headless/`; uma nova construção é exportada em `artifacts/`. Não há scripts automáticos de flash. Os comandos abaixo são para uma instalação futura.
+As imagens ficam fora do Git; uma construção é exportada em `artifacts/`. Não há scripts automáticos de flash. Os comandos abaixo são para uma instalação futura.
 **Gravar userdata apaga todo o conteúdo atual dessa partição.**
 
 ## Conteúdo e compatibilidade
@@ -27,7 +27,7 @@ No Mint/Ubuntu, se necessário:
 
 ```sh
 sudo apt install fastboot
-cd ~/moto-g5-headless  # ou o diretório artifacts/ da sua nova construção
+cd /caminho/para/moto-g5-plus-nura-headless/artifacts
 sha256sum -c SHA256SUMS
 ```
 
@@ -123,11 +123,10 @@ Se a interface USB aparecer, mas não receber endereço, configure nela
 `172.16.42.2/24` pelo NetworkManager do PC, sem gateway e sem rota padrão.
 Não aplique isso à interface Wi-Fi. Identifique a interface USB real primeiro.
 
-Com o 1Password desbloqueado e a Chave Padrão disponível no agente:
+Com a chave privada correspondente à chave pública provisionada disponível no agente SSH:
 
 ```sh
-ssh -o IdentityAgent="$HOME/.1password/agent.sock" \
-    -o IdentitiesOnly=no victor@172.16.42.1
+ssh victor@172.16.42.1
 ```
 
 O servidor gera suas próprias host keys no primeiro boot. A conexão física USB
@@ -135,7 +134,7 @@ identificada serve para estabelecer a confiança inicial; não desative a checag
 de host keys. Após reinstalação, uma chave diferente é esperada: confirme a nova
 identidade antes de substituir uma entrada antiga de known_hosts.
 
-Na imagem preservada, a chave pública Chave Padrão está autorizada; em uma nova construção, vale a chave fornecida em `.private/authorized_keys`. Nenhuma chave privada de cliente é copiada.
+A chave pública autorizada é a fornecida em `.private/authorized_keys` durante a construção. Nenhuma chave privada de cliente é copiada.
 `sudo` usa a senha administrativa definida no provisionamento inicial da imagem.
 Não há senha padrão escrita no pacote. Alterações de senha ou shell feitas
 posteriormente no telefone em execução não foram incorporadas a esta imagem.
