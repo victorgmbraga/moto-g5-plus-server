@@ -6,6 +6,8 @@ Projeto para reproduzir a instalação do postmarketOS em um Moto G5 Plus XT1683
 
 Gravar o sistema apaga `userdata`; instalar o lk2nd sobrescreve `boot`. Os scripts deste repositório **não executam flash** nem reiniciam o telefone. Leia [instalação](docs/INSTALL.md) e [recuperação](docs/RECOVERY.md) antes de operações físicas.
 
+Para começar com Android stock, siga [o percurso completo e seus critérios de conclusão](docs/STOCK-TO-HEADLESS.md). O build atual usa fontes oficiais do postmarketOS; consulte ali a distinção em relação ao nome Nura.
+
 ## Reconstrução a partir das fontes
 
 Use Linux com espaço livre (recomenda-se pelo menos 20 GiB), rede para os repositórios oficiais e `sudo` para chroots, loop mounts e emulação ARM. Os scripts de preparação foram escritos para Debian/Ubuntu/Mint; leia-os antes de usar em outra distribuição. O pmbootstrap e o pmaports ficam isolados em `sources/`, o workdir em `work/` e as imagens em `build/`, todos ignorados pelo Git. A instalação de dependências pelo apt, quando necessária, modifica os pacotes do computador.

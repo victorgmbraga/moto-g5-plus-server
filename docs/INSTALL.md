@@ -1,6 +1,6 @@
 # Moto G5 Plus XT1683 — instalação da imagem headless
 
-As imagens ficam fora do Git; uma construção é exportada em `artifacts/`. Não há scripts automáticos de flash. Os comandos abaixo são para uma instalação futura.
+As imagens ficam fora do Git; uma construção é exportada em `artifacts/`. Não há scripts automáticos de flash. Se o aparelho ainda estiver em Android stock ou com bootloader bloqueado, comece por [STOCK-TO-HEADLESS.md](STOCK-TO-HEADLESS.md). Os comandos abaixo pressupõem o exemplar identificado, com backups verificados e bootloader desbloqueado.
 **Gravar userdata apaga todo o conteúdo atual dessa partição.**
 
 ## Conteúdo e compatibilidade
@@ -31,10 +31,10 @@ cd /caminho/para/moto-g5-plus-nura-headless/artifacts
 sha256sum -c SHA256SUMS
 ```
 
-Todos os arquivos devem retornar `OK`. Preserve os backups exclusivos do
-aparelho em `~/moto-g5-backup-original`; eles não são um Android completo.
-O bootloader deve estar desbloqueado. Se estiver bloqueado, pare: desbloquear é
-uma operação separada da Motorola, que apaga dados, e não é coberta pelo pacote.
+Todos os arquivos devem retornar `OK`. Preserve fora do Git os backups exclusivos
+do aparelho e confirme sua integridade. Backups parciais não são um Android completo.
+O bootloader deve estar desbloqueado. Se estiver bloqueado, siga o procedimento
+oficial e as condições descritas em `STOCK-TO-HEADLESS.md` antes de continuar.
 
 ## Identificar o modo Fastboot
 

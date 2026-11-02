@@ -3,13 +3,14 @@
 Este pacote não executa restauração nem download de firmware Android. Recuperação de Android é uma operação separada, destrutiva,
 que exige autorização e firmware correto.
 
-## O que existe e o que falta
+## Backups necessários e suas limitações
 
-Em `~/moto-g5-backup-original/` há backups de boot,
-recovery, persist, modemst1, modemst2 e fsg do próprio XT1683. O manifesto guarda
-tamanhos e SHA-256. Eles não equivalem a um backup completo de system/vendor/
-userdata/firmware assinado. A cópia grande de firmware de modem havia falhado
-e foi descartada na tarefa anterior. Não a trate como backup disponível.
+Cada instalação deve identificar quais backups **daquele próprio aparelho** existem,
+onde foram guardados e se os hashes conferem. No caso original foram salvas cópias
+de boot, recovery, persist, modemst1, modemst2 e fsg, mas elas não estão neste
+repositório e não servem para outro exemplar. Essas partições não equivalem a um
+backup completo de system/vendor/userdata/firmware assinado. Sem firmware Android
+compatível, não prometa uma restauração integral apenas com esses arquivos.
 
 Não exportar persist/modemst/fsg: contêm identificadores e calibrações exclusivos.
 Não restaurar esses dados de outro telefone, inclusive outro potter/XT1686.

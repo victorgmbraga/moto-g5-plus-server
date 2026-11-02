@@ -1,14 +1,18 @@
 # Instruções para agentes: construir e instalar no Moto G5 Plus
 
-Objetivo: produzir uma imagem nova de postmarketOS sem interface gráfica, validá-la, instalar no Moto G5 Plus compatível e comprovar SSH após reiniciar. Trabalhe até concluir ou relatar um bloqueio concreto. Este arquivo descreve o fluxo; lê-lo não autoriza gravar um telefone. A autorização para instalação deve vir do pedido do usuário na sessão em curso.
+Objetivo: partir de um Moto G5 Plus em Android stock, produzir uma imagem nova de postmarketOS sem interface gráfica, validá-la, instalá-la no exemplar compatível e comprovar SSH após reiniciar. Trabalhe até concluir ou relatar um bloqueio concreto. Este arquivo descreve o fluxo; lê-lo não autoriza gravar um telefone. A autorização para instalação deve vir do pedido do usuário na sessão em curso. Confira a distinção entre postmarketOS e uma eventual distribuição Nura separada em `docs/STOCK-TO-HEADLESS.md`.
 
 ## Contexto e limites
 
-- Leia `README.md`, `docs/INSTALL.md`, `docs/RECOVERY.md`, `docs/HARDWARE.md` e `config/project.json` antes de começar. Os scripts e o manifesto foram recuperados de uma construção anterior. **A reconstrução completa com estes scripts ainda não foi validada**. Não apresente a imagem histórica como resultado de um build novo.
+- Leia `README.md`, `docs/STOCK-TO-HEADLESS.md`, `docs/INSTALL.md`, `docs/RECOVERY.md`, `docs/HARDWARE.md` e `config/project.json` antes de começar. Os scripts e o manifesto foram recuperados de uma construção anterior. **A reconstrução completa com estes scripts ainda não foi validada**. Não apresente a imagem histórica como resultado de um build novo.
 - O alvo observado foi `potter_nt`/XT1683, revisão P3B/0x83B0, com DTB `motorola,potter` e board-id 0x46/0x83a0. Não transfira conclusões para XT1686 ou outro SKU. Confirme produto, SKU, estado de desbloqueio, loader e capacidade reais no aparelho antes de gravar.
 - `sources.lock.json` registra as revisões originais; confira disponibilidade e integridade das fontes e os parâmetros aceitos pelo pmbootstrap instalado. Se o canal ou dependências mudaram, investigue e registre a diferença antes de alterar o lock. Não invente parâmetros nem afrouxe a auditoria para passar.
 - Nunca versione `.private/`, `build/`, `artifacts/`, senhas, chaves privadas, perfis Wi-Fi, backups ou imagens. Não envie esses arquivos ao GitHub. Não exiba segredos em comandos, logs ou conversa. Mantenha as saídas privadas.
 - Os scripts de construção não conversam com o telefone. Não acrescente flash automático ao `build-all.sh`.
+
+## 0. Do Android stock ao Fastboot desbloqueado
+
+Siga `docs/STOCK-TO-HEADLESS.md`: identifique e documente a variante/canal originais, faça backup legível dos dados pessoais, confirme a rota de recuperação e verifique a elegibilidade no portal oficial da Motorola. O unlock apaga os dados. Só o execute após autorização explícita para a perda, usando as instruções atuais da Motorola para aquele exemplar; reconfirme o estado desbloqueado. Se o aparelho já estiver desbloqueado, registre essa evidência e avance. Não presuma que o backup parcial do caso original restaurará Android.
 
 ## 1. Pré-voo e credenciais
 
