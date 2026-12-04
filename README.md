@@ -1,4 +1,4 @@
-# Motorola Moto G5 Plus Nura Headless
+# Motorola Moto G5 Plus Server
 
 Projeto para reproduzir a instalação do postmarketOS em um Moto G5 Plus XT1683 (`potter_nt`) como servidor SSH. Documenta o caso real e recupera os scripts da construção original, adaptados para `sudo` e primeiro acesso por USB. Não contém nem publica imagens, backups, senhas, chaves privadas ou configurações de Wi-Fi.
 
