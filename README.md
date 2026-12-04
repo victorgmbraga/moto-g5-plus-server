@@ -33,3 +33,7 @@ A saída guarda hash de senha e chave pública, mesmo sem Wi-Fi: mantenha `build
 - `python3 -m unittest discover -s tests -v`: testes locais dos filtros e verificações de segurança.
 
 Fontes: [guia postmarketOS para MSM8953](https://wiki.postmarketos.org/wiki/Generic_MSM8953_(qcom-msm8953)), [Moto G5 Plus](https://wiki.nura.eco/wiki/Motorola_Moto_G5_Plus_(motorola-potter)), [pmbootstrap](https://docs.postmarketos.org/pmbootstrap/installation.html), [lk2nd](https://github.com/msm8916-mainline/lk2nd). A disponibilidade e as versões dessas fontes devem ser revistas antes de uma nova construção.
+
+## Licença
+
+[MIT](LICENSE). Não abrange postmarketOS, pmbootstrap, pmaports, lk2nd, firmwares ou pacotes baixados durante a construção, que seguem suas próprias licenças.

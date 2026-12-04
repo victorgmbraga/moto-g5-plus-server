@@ -1,5 +1,7 @@
 # Manifesto da imagem final
 
+> **Registro histórico.** Descreve a imagem pessoal construída e validada no caso original, que não é distribuída. Não é o resultado de uma reconstrução com os scripts deste repositório; um build novo gera seu próprio manifesto em `artifacts/`.
+
 Imagem privada para Motorola Moto G5 Plus XT1683 (potter), somente sudo; primeiro acesso USB.
 Não contém perfil/senha Wi-Fi. Preserva o hash da senha administrativa definida anteriormente.
 
@@ -12,8 +14,7 @@ Não contém perfil/senha Wi-Fi. Preserva o hash da senha administrativa definid
 - Pacotes: 206; sudo presente, doas ausente; sem ambiente gráfico.
 - Integridade: boot ext2 e rootfs ext4 com e2fsck -fn, código 0.
 - ARM emulado: sshd.pam -t/-T, visudo e política sudo passaram.
-- SSH: chave pública Chave Padrão, root remoto proibido, senha inicial habilitada.
-- Fingerprint da chave cliente: SHA256:mz/Lm8TA0woJ2m3AItU/kXrQjQv718liSRgMbqaDQ0c.
+- SSH: chave pública do usuário, root remoto proibido, senha inicial habilitada.
 - Nenhuma chave privada cliente ou host reutilizável foi distribuída.
 - Conteúdo antigo da PSK foi procurado em todos os bytes e removido dos blocos livres.
 - Componentes de boot são os mesmos da imagem anteriormente iniciada neste XT1683.
@@ -255,11 +256,3 @@ bootmisc, chronyd, dbus, devfs, dmesg, hostname, hwclock, killprocs, local, modu
 | xz-libs | 5.8.4-r0 | aarch64 |
 | zlib | 1.3.2-r1 | aarch64 |
 | zstd-libs | 1.5.7-r2 | aarch64 |
-
-## Limpeza local
-
-No equipamento original, em 2026-11-01T21:41:21.949427-03:00, as arvores de construcao e imagens anteriores
-foram removidas. Liberacao observada: 17174679552 bytes.
-Backups exclusivos do Android preservados em ~/moto-g5-backup-original
-com hashes das seis particoes conferidos antes da remocao dos originais.
-Esta limpeza nao modificou o telefone.

@@ -27,7 +27,7 @@ No Mint/Ubuntu, se necessário:
 
 ```sh
 sudo apt install fastboot
-cd /caminho/para/moto-g5-plus-nura-headless/artifacts
+cd artifacts  # a partir da raiz deste repositório
 sha256sum -c SHA256SUMS
 ```
 
